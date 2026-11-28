@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U guide | Guías Independientes y Tours Locales</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <a href="/" class="brand" aria-label="U guide inicio">
+            <img src="{{ url_for('static', filename='img/logo_uguide.png') }}"
+                 alt="U GUIDE"
+                 class="brand-logo-img"
+                 onerror="this.style.display='none'; document.getElementById('uguide-inline-logo').style.display='inline-flex';">
+            <span id="uguide-inline-logo" class="brand-logo-box" style="display:none;">
+                <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M12 10H24V34C24 41.7 28.5 45 34 45C39.5 45 44 41.7 44 34V24L54 14V35C54 48.5 45.5 55 34 55C22.5 55 12 48.5 12 35V10Z" fill="#1864d8"/>
+                    <path d="M26 26H43V35C43 40.5 39.2 44 34.5 44C29.8 44 26 40.5 26 35V26Z" fill="#111111"/>
+                    <path d="M8 42C18 46 38 43 56 14L44 16L58 8L57 22L51 17C35 42 18 47 8 42Z" fill="#1d74f5"/>
+                    <circle cx="58" cy="56" r="3.5" fill="#ff4d4d"/>
+                </svg>
+                <span style="font-size:1.45rem; font-weight:800; color:#111111; letter-spacing:-0.5px;">GUIDE</span>
+            </span>
+        </a>
+        <div class="nav-actions">
+            <a href="#guias" class="nav-link">Explorar Guías</a>
+            <a href="#contratar" class="nav-link">Contratar</a>
+            <a href="#resenas" class="nav-link">Reseñas</a>
+            <a href="/registro-guia" class="btn btn-accent">Ser Guía / Reservas</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Conecta con guías locales independientes</h1>
+        <p>Descubre rutas auténticas, gastronomía y cultura de la mano de guías verificados, o regístrate en U guide para ofrecer tus servicios turísticos.</p>
+        <a href="/registro-guia" class="btn btn-accent">Registrarme como Guía</a>
+    </section>
+
+    <main class="container">
+        {% if mensaje == 'guia_registrado' %}
+            <div class="alert">¡Tu perfil de guía independiente ya está publicado en U guide!</div>
+        {% elif mensaje == 'reserva_creada' %}
+            <div class="alert">¡Solicitud de contratación registrada! Revisa el detalle en la sección de reservas.</div>
+        {% elif mensaje == 'resena_agregada' %}
+            <div class="alert">¡Gracias por tu calificación y reseña en U guide!</div>
+        {% endif %}
+
+        <h2 id="guias" style="margin-bottom: 1rem; color: var(--primary);">Guías Disponibles</h2>
+
+        <form method="GET" action="/" class="filter-bar">
+            <input type="text" name="ciudad" value="{{ ciudad_filtro }}" placeholder="Filtrar por ciudad (ej. Cochabamba, La Paz, Sucre)...">
+            <button type="submit" class="btn btn-primary">Buscar</button>
+            {% if ciudad_filtro %}
+                <a href="/" class="btn" style="background:#e2e8f0; color:var(--text);">Limpiar</a>
+            {% endif %}
+        </form>
+
+        <div class="guides-grid">
+            {% for g in guias %}
+            <article class="card">
+                <div>
+                    <div class="guide-header">
+                        {% if g['foto'] %}
+                            <img src="{{ url_for('static', filename=g['foto']) }}" alt="{{ g['nombre'] }}" class="avatar">
+                        {% else %}
+                            <div class="avatar">{{ g['nombre'][:2]|upper }}</div>
+                        {% endif %}
+                        <div>
+                            <div class="city-tag">{{ g['ciudad'] }}</div>
+                            <h3>{{ g['nombre'] }}</h3>
+                        </div>
+                    </div>
+
+                    {% if g['promedio_rating'] is not none %}
+                        <div class="rating-badge">★ {{ g['promedio_rating'] }} / 5 ({{ g['total_resenas'] }} reseña{{ 's' if g['total_resenas'] != 1 else '' }})</div>
+                    {% else %}
+                        <div class="rating-badge" style="background:#f1f5f9; color:var(--muted);">Nuevo guía en U guide</div>
+                    {% endif %}
+
+                    <div class="meta">
+                        <strong>Especialidad:</strong> {{ g['especialidad'] }}<br>
+                        <strong>Idiomas:</strong> {{ g['idiomas'] }}
+                    </div>
+                    <p class="bio">{{ g['bio'] }}</p>
+                </div>
+                <div class="card-footer">
+                    <span class="rate">
+                        Bs. {{ "%.2f"|format(g['tarifa_hora']) }} / hr
+                        <small>Tour completo: Bs. {{ "%.2f"|format(g['tarifa_tour']) }}</small>
+                    </span>
+                    <button type="button" class="btn btn-primary" onclick="seleccionarGuia({{ g['id'] }})">Contratar</button>
+                </div>
+            </article>
+            {% else %}
+                <p>No se encontraron guías para ese filtro.</p>
+            {% endfor %}
+        </div>
+
+        <section id="contratar" class="form-box">
+            <h2 style="margin-bottom: 1rem; color: var(--primary);">Solicitar Servicio de Guía</h2>
+            <form method="POST" action="/contratar">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Seleccionar Guía *</label>
+                        <select name="guia_id" id="guia_id" required onchange="calcularEstimado()">
+                            {% for g in guias %}
+                                <option value="{{ g['id'] }}" data-hora="{{ g['tarifa_hora'] }}" data-tour="{{ g['tarifa_tour'] }}">
+                                    {{ g['nombre'] }} — {{ g['ciudad'] }} (Bs. {{ "%.2f"|format(g['tarifa_hora']) }}/hr · Tour Bs. {{ "%.2f"|format(g['tarifa_tour']) }})
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Modalidad del Servicio *</label>
+                        <select name="modalidad" id="modalidad" required onchange="calcularEstimado()">
+                            <option value="por_hora">Por hora</option>
+                            <option value="tour_completo">Tour completo (tarifa cerrada)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="grupo-horas">
+                        <label>Duración (Horas) *</label>
+                        <input type="number" name="horas" id="horas" min="1" max="12" value="3" required oninput="calcularEstimado()">
+                    </div>
+                    <div class="form-group">
+                        <label>Tu Nombre Completo *</label>
+                        <input type="text" name="turista_nombre" required placeholder="Ej. Sofía Mendoza">
+                    </div>
+                    <div class="form-group">
+                        <label>Correo Electrónico *</label>
+                        <input type="email" name="turista_email" required placeholder="sofia@correo.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono / WhatsApp *</label>
+                        <input type="text" name="turista_telefono" required placeholder="+591 7xxxxxxx">
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha del Recorrido *</label>
+                        <input type="date" name="fecha_tour" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Cantidad de Personas *</label>
+                        <input type="number" name="personas" min="1" max="30" value="2" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Punto de Encuentro *</label>
+                        <input type="text" name="punto_encuentro" required placeholder="Ej. Plaza 14 de Septiembre / Hotel">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Preferencias o Notas Adicionales</label>
+                    <textarea name="notas" rows="2" placeholder="Intereses culturales, ritmo del tour, restricciones alimenticias..."></textarea>
+                </div>
+
+                <div class="estimate-box" id="estimado-display">Total estimado: Bs. 0.00</div>
+
+                <button type="submit" class="btn btn-accent">Confirmar Solicitud de Guía</button>
+            </form>
+        </section>
+
+        <section id="resenas" class="form-box">
+            <h2 style="margin-bottom: 0.4rem; color: var(--primary);">Calificaciones y Reseñas de Turistas</h2>
+            <p class="meta">Comparte tu experiencia tras realizar un recorrido con un guía de U guide.</p>
+
+            <form method="POST" action="/resena" style="margin-top: 1rem;">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Guía a Calificar *</label>
+                        <select name="guia_id" required>
+                            {% for g in guias %}
+                                <option value="{{ g['id'] }}">{{ g['nombre'] }} ({{ g['ciudad'] }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tu Nombre *</label>
+                        <input type="text" name="autor" required placeholder="Ej. Valentina Rojas">
+                    </div>
+                    <div class="form-group">
+                        <label>Puntuación *</label>
+                        <select name="calificacion" required>
+                            <option value="5">★★★★★ (5 - Excelente)</option>
+                            <option value="4">★★★★☆ (4 - Muy bueno)</option>
+                            <option value="3">★★★☆☆ (3 - Bueno)</option>
+                            <option value="2">★★☆☆☆ (2 - Regular)</option>
+                            <option value="1">★☆☆☆☆ (1 - Malo)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Comentario *</label>
+                    <textarea name="comentario" rows="2" required placeholder="¿Cómo fue el recorrido, puntualidad y trato del guía?"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Publicar Reseña</button>
+            </form>
+
+            <div class="reviews-grid">
+                {% for r in resenas %}
+                <div class="review-card">
+                    <strong>{{ r['autor'] }}</strong> · <small style="color:var(--muted);">Guía: {{ r['guia_nombre'] }}</small>
+                    <div style="color:#d97706; font-weight:700; margin: 0.25rem 0;">{{ '★' * r['calificacion'] }}{{ '☆' * (5 - r['calificacion']) }}</div>
+                    <p style="font-size:0.92rem;">{{ r['comentario'] }}</p>
+                </div>
+                {% else %}
+                    <p>Aún no hay reseñas publicadas.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function seleccionarGuia(guiaId) {
+            const select = document.getElementById('guia_id');
+            select.value = guiaId;
+            calcularEstimado();
+            document.getElementById('contratar').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function calcularEstimado() {
+            const guiaSelect = document.getElementById('guia_id');
+            const modalidad = document.getElementById('modalidad').value;
+            const horasInput = document.getElementById('horas');
+            const grupoHoras = document.getElementById('grupo-horas');
+            const display = document.getElementById('estimado-display');
+
+            const opcion = guiaSelect.options[guiaSelect.selectedIndex];
+            if (!opcion) {
+                display.textContent = 'Total estimado: Bs. 0.00';
+                return;
+            }
+
+            const tarifaHora = parseFloat(opcion.dataset.hora || 0);
+            const tarifaTour = parseFloat(opcion.dataset.tour || 0);
+
+            if (modalidad === 'tour_completo') {
+                grupoHoras.style.display = 'none';
+                display.textContent = `Total estimado (Tour completo): Bs. ${tarifaTour.toFixed(2)}`;
+            } else {
+                grupoHoras.style.display = 'block';
+                const horas = Math.max(1, parseInt(horasInput.value || 1, 10));
+                const total = tarifaHora * horas;
+                display.textContent = `Total estimado (${horas} hr${horas > 1 ? 's' : ''}): Bs. ${total.toFixed(2)}`;
+            }
+        }
+
+        calcularEstimado();
+    </script>
+</body>
+</html>

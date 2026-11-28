@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U guide | Guías Independientes y Tours Locales</title>
+    <link rel="stylesheet" href="static/css/styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="brand" aria-label="U guide inicio">
+            <img src="static/img/logo_uguide.png"
+                 alt="U GUIDE"
+                 class="brand-logo-img"
+                 onerror="this.style.display='none'; document.getElementById('uguide-inline-logo').style.display='inline-flex';">
+            <span id="uguide-inline-logo" class="brand-logo-box" style="display:none;">
+                <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M12 10H24V34C24 41.7 28.5 45 34 45C39.5 45 44 41.7 44 34V24L54 14V35C54 48.5 45.5 55 34 55C22.5 55 12 48.5 12 35V10Z" fill="#1864d8"/>
+                    <path d="M26 26H43V35C43 40.5 39.2 44 34.5 44C29.8 44 26 40.5 26 35V26Z" fill="#111111"/>
+                    <path d="M8 42C18 46 38 43 56 14L44 16L58 8L57 22L51 17C35 42 18 47 8 42Z" fill="#1d74f5"/>
+                    <circle cx="58" cy="56" r="3.5" fill="#ff4d4d"/>
+                </svg>
+                <span style="font-size:1.45rem; font-weight:800; color:#111111; letter-spacing:-0.5px;">GUIDE</span>
+            </span>
+        </a>
+        <div class="nav-actions">
+            <a href="#guias" class="nav-link">Explorar Guías</a>
+            <a href="#contratar" class="nav-link">Contratar</a>
+            <a href="#resenas" class="nav-link">Reseñas</a>
+            <a href="registro_guia.html" class="btn btn-accent">Ser Guía / Reservas</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Conecta con guías locales independientes</h1>
+        <p>Descubre rutas auténticas, gastronomía y cultura de la mano de guías verificados, o regístrate en U guide para ofrecer tus servicios turísticos.</p>
+        <a href="registro_guia.html" class="btn btn-accent">Registrarme como Guía</a>
+    </section>
+
+    <main class="container">
+        <div id="alert-box" class="alert" style="display:none;"></div>
+
+        <h2 id="guias" style="margin-bottom: 1rem; color: var(--primary);">Guías Disponibles</h2>
+
+        <form id="filter-form" class="filter-bar">
+            <input type="text" id="ciudad-filtro" placeholder="Filtrar por ciudad (ej. Cochabamba, La Paz, Sucre)...">
+            <button type="submit" class="btn btn-primary">Buscar</button>
+            <button type="button" id="limpiar-filtro" class="btn" style="background:#e2e8f0; color:var(--text); display:none;">Limpiar</button>
+        </form>
+
+        <div id="guides-grid" class="guides-grid"></div>
+
+        <section id="contratar" class="form-box">
+            <h2 style="margin-bottom: 1rem; color: var(--primary);">Solicitar Servicio de Guía</h2>
+            <form id="form-contratar">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Seleccionar Guía *</label>
+                        <select name="guia_id" id="guia_id" required onchange="calcularEstimado()"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Modalidad del Servicio *</label>
+                        <select name="modalidad" id="modalidad" required onchange="calcularEstimado()">
+                            <option value="por_hora">Por hora</option>
+                            <option value="tour_completo">Tour completo (tarifa cerrada)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="grupo-horas">
+                        <label>Duración (Horas) *</label>
+                        <input type="number" name="horas" id="horas" min="1" max="12" value="3" required oninput="calcularEstimado()">
+                    </div>
+                    <div class="form-group">
+                        <label>Tu Nombre Completo *</label>
+                        <input type="text" name="turista_nombre" required placeholder="Ej. Sofía Mendoza">
+                    </div>
+                    <div class="form-group">
+                        <label>Correo Electrónico *</label>
+                        <input type="email" name="turista_email" required placeholder="sofia@correo.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono / WhatsApp *</label>
+                        <input type="text" name="turista_telefono" required placeholder="+591 7xxxxxxx">
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha del Recorrido *</label>
+                        <input type="date" name="fecha_tour" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Cantidad de Personas *</label>
+                        <input type="number" name="personas" min="1" max="30" value="2" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Punto de Encuentro *</label>
+                        <input type="text" name="punto_encuentro" required placeholder="Ej. Plaza 14 de Septiembre / Hotel">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Preferencias o Notas Adicionales</label>
+                    <textarea name="notas" rows="2" placeholder="Intereses culturales, ritmo del tour, restricciones alimenticias..."></textarea>
+                </div>
+
+                <div class="estimate-box" id="estimado-display">Total estimado: Bs. 0.00</div>
+
+                <button type="submit" class="btn btn-accent">Confirmar Solicitud de Guía</button>
+            </form>
+        </section>
+
+        <section id="resenas" class="form-box">
+            <h2 style="margin-bottom: 0.4rem; color: var(--primary);">Calificaciones y Reseñas de Turistas</h2>
+            <p class="meta">Comparte tu experiencia tras realizar un recorrido con un guía de U guide.</p>
+
+            <form id="form-resena" style="margin-top: 1rem;">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Guía a Calificar *</label>
+                        <select name="guia_id" id="resena_guia_id" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tu Nombre *</label>
+                        <input type="text" name="autor" required placeholder="Ej. Valentina Rojas">
+                    </div>
+                    <div class="form-group">
+                        <label>Puntuación *</label>
+                        <select name="calificacion" required>
+                            <option value="5">★★★★★ (5 - Excelente)</option>
+                            <option value="4">★★★★☆ (4 - Muy bueno)</option>
+                            <option value="3">★★★☆☆ (3 - Bueno)</option>
+                            <option value="2">★★☆☆☆ (2 - Regular)</option>
+                            <option value="1">★☆☆☆☆ (1 - Malo)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Comentario *</label>
+                    <textarea name="comentario" rows="2" required placeholder="¿Cómo fue el recorrido, puntualidad y trato del guía?"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Publicar Reseña</button>
+            </form>
+
+            <div id="reviews-grid" class="reviews-grid"></div>
+        </section>
+    </main>
+
+    <script src="static/js/store.js"></script>
+    <script>
+        function mostrarAlerta(texto) {
+            const box = document.getElementById('alert-box');
+            box.textContent = texto;
+            box.style.display = 'block';
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function renderGuias(filtro = '') {
+            const guias = UGuideStore.getGuias();
+            const resenas = UGuideStore.getResenas();
+            const grid = document.getElementById('guides-grid');
+            const selectContratar = document.getElementById('guia_id');
+            const selectResena = document.getElementById('resena_guia_id');
+
+            const filtrados = filtro
+                ? guias.filter(g => g.ciudad.toLowerCase().includes(filtro.toLowerCase()))
+                : guias;
+
+            selectContratar.innerHTML = guias.map(g =>
+                `<option value="${g.id}" data-hora="${g.tarifa_hora}" data-tour="${g.tarifa_tour}">
+                    ${g.nombre} — ${g.ciudad} (Bs. ${Number(g.tarifa_hora).toFixed(2)}/hr · Tour Bs. ${Number(g.tarifa_tour).toFixed(2)})
+                </option>`
+            ).join('');
+
+            selectResena.innerHTML = guias.map(g =>
+                `<option value="${g.id}">${g.nombre} (${g.ciudad})</option>`
+            ).join('');
+
+            if (filtrados.length === 0) {
+                grid.innerHTML = '<p>No se encontraron guías para ese filtro.</p>';
+                calcularEstimado();
+                return;
+            }
+
+            grid.innerHTML = filtrados.map(g => {
+                const delGuia = resenas.filter(r => Number(r.guia_id) === Number(g.id));
+                const ratingHtml = delGuia.length > 0
+                    ? `<div class="rating-badge">★ ${(delGuia.reduce((a, b) => a + Number(b.calificacion), 0) / delGuia.length).toFixed(1)} / 5 (${delGuia.length} reseña${delGuia.length !== 1 ? 's' : ''})</div>`
+                    : `<div class="rating-badge" style="background:#f1f5f9; color:var(--muted);">Nuevo guía en U guide</div>`;
+
+                const avatarHtml = g.foto
+                    ? `<img src="${g.foto}" alt="${g.nombre}" class="avatar">`
+                    : `<div class="avatar">${g.nombre.slice(0, 2).toUpperCase()}</div>`;
+
+                return `
+                    <article class="card">
+                        <div>
+                            <div class="guide-header">
+                                ${avatarHtml}
+                                <div>
+                                    <div class="city-tag">${g.ciudad}</div>
+                                    <h3>${g.nombre}</h3>
+                                </div>
+                            </div>
+                            ${ratingHtml}
+                            <div class="meta">
+                                <strong>Especialidad:</strong> ${g.especialidad}<br>
+                                <strong>Idiomas:</strong> ${g.idiomas}
+                            </div>
+                            <p class="bio">${g.bio}</p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="rate">
+                                Bs. ${Number(g.tarifa_hora).toFixed(2)} / hr
+                                <small>Tour completo: Bs. ${Number(g.tarifa_tour).toFixed(2)}</small>
+                            </span>
+                            <button type="button" class="btn btn-primary" onclick="seleccionarGuia(${g.id})">Contratar</button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            calcularEstimado();
+        }
+
+        function renderResenas() {
+            const guias = UGuideStore.getGuias();
+            const resenas = UGuideStore.getResenas();
+            const grid = document.getElementById('reviews-grid');
+
+            if (resenas.length === 0) {
+                grid.innerHTML = '<p>Aún no hay reseñas publicadas.</p>';
+                return;
+            }
+
+            grid.innerHTML = resenas.map(r => {
+                const guia = guias.find(g => Number(g.id) === Number(r.guia_id));
+                const guiaNombre = guia ? guia.nombre : 'Guía U guide';
+                const cal = Number(r.calificacion);
+                return `
+                    <div class="review-card">
+                        <strong>${r.autor}</strong> · <small style="color:var(--muted);">Guía: ${guiaNombre}</small>
+                        <div style="color:#d97706; font-weight:700; margin: 0.25rem 0;">${'★'.repeat(cal)}${'☆'.repeat(5 - cal)}</div>
+                        <p style="font-size:0.92rem;">${r.comentario}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function seleccionarGuia(guiaId) {
+            const select = document.getElementById('guia_id');
+            select.value = guiaId;
+            calcularEstimado();
+            document.getElementById('contratar').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function calcularEstimado() {
+            const guiaSelect = document.getElementById('guia_id');
+            const modalidad = document.getElementById('modalidad').value;
+            const horasInput = document.getElementById('horas');
+            const grupoHoras = document.getElementById('grupo-horas');
+            const display = document.getElementById('estimado-display');
+
+            const opcion = guiaSelect.options[guiaSelect.selectedIndex];
+            if (!opcion) {
+                display.textContent = 'Total estimado: Bs. 0.00';
+                return;
+            }
+
+            const tarifaHora = parseFloat(opcion.dataset.hora || 0);
+            const tarifaTour = parseFloat(opcion.dataset.tour || 0);
+
+            if (modalidad === 'tour_completo') {
+                grupoHoras.style.display = 'none';
+                display.textContent = `Total estimado (Tour completo): Bs. ${tarifaTour.toFixed(2)}`;
+            } else {
+                grupoHoras.style.display = 'block';
+                const horas = Math.max(1, parseInt(horasInput.value || 1, 10));
+                const total = tarifaHora * horas;
+                display.textContent = `Total estimado (${horas} hr${horas > 1 ? 's' : ''}): Bs. ${total.toFixed(2)}`;
+            }
+        }
+
+        document.getElementById('filter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const val = document.getElementById('ciudad-filtro').value.trim();
+            document.getElementById('limpiar-filtro').style.display = val ? 'inline-block' : 'none';
+            renderGuias(val);
+        });
+
+        document.getElementById('limpiar-filtro').addEventListener('click', function() {
+            document.getElementById('ciudad-filtro').value = '';
+            this.style.display = 'none';
+            renderGuias('');
+        });
+
+        document.getElementById('form-contratar').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fd = new FormData(this);
+            const guiaId = Number(fd.get('guia_id'));
+            const guia = UGuideStore.getGuias().find(g => Number(g.id) === guiaId);
+            const modalidad = fd.get('modalidad');
+            const horas = Math.max(1, Number(fd.get('horas') || 1));
+            const totalEstimado = modalidad === 'tour_completo'
+                ? Number(guia.tarifa_tour)
+                : Number(guia.tarifa_hora) * horas;
+
+            UGuideStore.addReserva({
+                guia_id: guiaId,
+                turista_nombre: fd.get('turista_nombre').trim(),
+                turista_email: fd.get('turista_email').trim(),
+                turista_telefono: fd.get('turista_telefono').trim(),
+                fecha_tour: fd.get('fecha_tour'),
+                modalidad: modalidad,
+                horas: horas,
+                personas: Number(fd.get('personas') || 1),
+                punto_encuentro: fd.get('punto_encuentro').trim(),
+                notas: fd.get('notas').trim(),
+                total_estimado: totalEstimado,
+                estado: 'Pendiente'
+            });
+
+            this.reset();
+            calcularEstimado();
+            mostrarAlerta('¡Solicitud de contratación registrada! Revisa el detalle en la sección de reservas.');
+        });
+
+        document.getElementById('form-resena').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fd = new FormData(this);
+            UGuideStore.addResena({
+                guia_id: Number(fd.get('guia_id')),
+                autor: fd.get('autor').trim(),
+                calificacion: Number(fd.get('calificacion')),
+                comentario: fd.get('comentario').trim()
+            });
+            this.reset();
+            renderGuias(document.getElementById('ciudad-filtro').value.trim());
+            renderResenas();
+            mostrarAlerta('¡Gracias por tu calificación y reseña en U guide!');
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('msg') === 'guia_registrado') {
+            mostrarAlerta('¡Tu perfil de guía independiente ya está publicado en U guide!');
+        }
+
+        renderGuias();
+        renderResenas();
+    </script>
+</body>
+</html>
