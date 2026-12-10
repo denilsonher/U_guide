@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="U guide conecta turistas con guías locales independientes en Bolivia.">
+    <title>{% block title %}U guide | Guías Independientes y Tours Locales en Bolivia{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header class="navbar {% block navclass %}{% endblock %}">
+        <a href="{{ url_for('index') }}" class="brand" aria-label="U guide inicio">
+            <img src="{{ url_for('static', filename='img/logo_uguide.png') }}" alt="U GUIDE" class="brand-logo-img"
+                 onerror="this.style.display='none'; document.getElementById('uguide-inline-logo').style.display='inline-flex';">
+            <span id="uguide-inline-logo" class="brand-logo-box" style="display:none;">
+                <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M12 10H24V34C24 41.7 28.5 45 34 45C39.5 45 44 41.7 44 34V24L54 14V35C54 48.5 45.5 55 34 55C22.5 55 12 48.5 12 35V10Z" fill="#1864d8"/>
+                    <path d="M26 26H43V35C43 40.5 39.2 44 34.5 44C29.8 44 26 40.5 26 35V26Z" fill="#111111"/>
+                    <path d="M8 42C18 46 38 43 56 14L44 16L58 8L57 22L51 17C35 42 18 47 8 42Z" fill="#1d74f5"/>
+                    <circle cx="58" cy="56" r="3.5" fill="#ff4d4d"/>
+                </svg>
+                <span style="font-size:1.45rem; font-weight:800; color:#111111; letter-spacing:-0.5px;">GUIDE</span>
+            </span>
+        </a>
+        <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav class="nav-actions">
+            {% block navlinks %}{% endblock %}
+        </nav>
+    </header>
+
+    {% block body %}{% endblock %}
+
+    <footer class="footer">
+        {% block footer %}{% endblock %}
+        <div class="footer-bottom" {% block footerstyle %}{% endblock %}>© <span id="anio"></span> U guide · Hecho con ♥ en Bolivia</div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+    <script>
+        document.getElementById('anio').textContent = new Date().getFullYear();
+        UGuideUI.init();
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

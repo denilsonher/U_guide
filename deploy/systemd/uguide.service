@@ -1,0 +1,15 @@
+[Unit]
+Description=Plataforma Web U guide - Turismo en Bolivia (Flask/Gunicorn)
+After=network.target local-fs.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/mnt/datos_empresa/uguide
+ExecStart=/mnt/datos_empresa/uguide/venv/bin/gunicorn -w 2 -b 0.0.0.0:5001 app:app
+Restart=always
+RestartSec=3s
+
+[Install]
+WantedBy=multi-user.target

@@ -4,14 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro de Guías y Reservas | U guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="static/css/styles.css">
 </head>
 <body>
-    <header class="navbar">
+    <header class="navbar solid">
         <a href="index.html" class="brand" aria-label="U guide inicio">
-            <img src="static/img/logo_uguide.png"
-                 alt="U GUIDE"
-                 class="brand-logo-img"
+            <img src="static/img/logo_uguide.png" alt="U GUIDE" class="brand-logo-img"
                  onerror="this.style.display='none'; document.getElementById('uguide-inline-logo').style.display='inline-flex';">
             <span id="uguide-inline-logo" class="brand-logo-box" style="display:none;">
                 <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -23,74 +24,95 @@
                 <span style="font-size:1.45rem; font-weight:800; color:#111111; letter-spacing:-0.5px;">GUIDE</span>
             </span>
         </a>
-        <div class="nav-actions">
-            <a href="index.html" class="btn btn-primary">← Volver a Explorar Guías</a>
-        </div>
+        <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav class="nav-actions">
+            <a href="#registro" class="nav-link">Registrarme</a>
+            <a href="#reservas" class="nav-link">Reservas</a>
+            <a href="index.html" class="btn btn-primary btn-sm">← Volver a explorar guías</a>
+        </nav>
     </header>
 
-    <main class="container">
-        <section class="form-box" style="margin-top: 0;">
-            <h1 style="color: var(--primary); margin-bottom: 0.4rem;">Registro de Guía Independiente</h1>
-            <p class="meta">Completa tu perfil para aparecer disponible ante turistas en U guide.</p>
+    <main class="container page-top">
+        <!-- ===== REGISTRO ===== -->
+        <section id="registro" class="form-box">
+            <span class="kicker" style="color:var(--accent);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:1.5px;">Para guías independientes</span>
+            <h1 style="color:var(--primary);margin:.2rem 0 .4rem;">Registro de guía independiente</h1>
+            <p class="meta">Completa tu perfil para aparecer disponible ante turistas en U guide. Tu tarjeta se mostrará con la imagen de tu destino.</p>
 
             <form id="form-registro-guia">
                 <div class="form-grid">
                     <div class="form-group">
-                        <label>Nombre Completo *</label>
-                        <input type="text" name="nombre" required placeholder="Ej. Diego Quispe">
+                        <label for="nombre">Nombre completo *</label>
+                        <input type="text" id="nombre" name="nombre" required minlength="3" placeholder="Ej. Diego Quispe">
                     </div>
                     <div class="form-group">
-                        <label>Ciudad / Zona de Operación *</label>
-                        <input type="text" name="ciudad" required placeholder="Ej. Cochabamba">
+                        <label for="ciudad">Ciudad / zona de operación *</label>
+                        <input type="text" id="ciudad" name="ciudad" required list="lista-ciudades" placeholder="Ej. Cochabamba">
+                        <datalist id="lista-ciudades"></datalist>
                     </div>
                     <div class="form-group">
-                        <label>Idiomas *</label>
-                        <input type="text" name="idiomas" required placeholder="Ej. Español, Inglés">
+                        <label for="idiomas">Idiomas *</label>
+                        <input type="text" id="idiomas" name="idiomas" required placeholder="Ej. Español, Inglés">
+                        <div class="form-hint">Sepáralos con comas.</div>
                     </div>
                     <div class="form-group">
-                        <label>Especialidad de Tours *</label>
-                        <input type="text" name="especialidad" required placeholder="Ej. Trekking, Gastronomía, Historia">
+                        <label for="especialidad">Especialidad de tours *</label>
+                        <input type="text" id="especialidad" name="especialidad" required placeholder="Ej. Trekking, Gastronomía, Historia">
                     </div>
                     <div class="form-group">
-                        <label>Tarifa por Hora (Bs.) *</label>
-                        <input type="number" step="0.5" min="1" name="tarifa_hora" required placeholder="Ej. 95">
+                        <label for="tarifa_hora">Tarifa por hora (Bs.) *</label>
+                        <input type="number" id="tarifa_hora" step="0.5" min="1" name="tarifa_hora" required placeholder="Ej. 95">
                     </div>
                     <div class="form-group">
-                        <label>Tarifa Tour Completo (Bs.)</label>
-                        <input type="number" step="0.5" min="1" name="tarifa_tour" placeholder="Opcional (por defecto 4x hora)">
+                        <label for="tarifa_tour">Tarifa tour completo (Bs.)</label>
+                        <input type="number" id="tarifa_tour" step="0.5" min="1" name="tarifa_tour" placeholder="Opcional (por defecto 4× la hora)">
                     </div>
                     <div class="form-group">
-                        <label>WhatsApp de Contacto *</label>
-                        <input type="text" name="whatsapp" required placeholder="Ej. +591 7xxxxxxx">
+                        <label for="whatsapp">WhatsApp de contacto *</label>
+                        <input type="tel" id="whatsapp" name="whatsapp" required pattern="[0-9+ \(\)\-]{7,20}" title="Solo números, espacios, + y guiones" placeholder="Ej. +591 7xxxxxxx">
                     </div>
                     <div class="form-group">
-                        <label>Foto de Perfil (PNG, JPG, WEBP)</label>
-                        <input type="file" id="foto-input" accept="image/*">
+                        <label for="foto-input">Foto de perfil (PNG, JPG, WEBP)</label>
+                        <input type="file" id="foto-input" accept="image/png,image/jpeg,image/webp">
+                        <img id="foto-preview" class="photo-preview" alt="Vista previa de tu foto">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>Descripción de tu Experiencia como Guía *</label>
-                    <textarea name="bio" rows="3" required placeholder="Cuéntales a los turistas qué hace especiales tus recorridos..."></textarea>
+                    <label for="bio">Descripción de tu experiencia como guía *</label>
+                    <textarea id="bio" name="bio" rows="3" required minlength="20" maxlength="400" placeholder="Cuéntales a los turistas qué hace especiales tus recorridos..."></textarea>
+                    <div class="form-hint"><span id="bio-count">0</span>/400 caracteres (mínimo 20)</div>
                 </div>
-                <button type="submit" class="btn btn-primary">Publicar Perfil en U guide</button>
+                <button type="submit" class="btn btn-primary btn-lg">Publicar perfil en U guide</button>
             </form>
         </section>
 
-        <section style="margin-top: 2.5rem;">
-            <h2 style="color: var(--primary); margin-bottom: 1rem;">Solicitudes de Contratación Registradas</h2>
-            <div style="overflow-x: auto;">
+        <!-- ===== PANEL DE RESERVAS ===== -->
+        <section id="reservas" style="margin-top:3.5rem;">
+            <div class="section-head" style="text-align:left;margin:0 0 1.5rem;max-width:none;">
+                <span class="kicker">Panel de control</span>
+                <h2 style="margin-bottom:.2rem;">Solicitudes de contratación</h2>
+                <p>Acepta, rechaza o gestiona las reservas que llegan desde la página de turistas.</p>
+            </div>
+
+            <div class="stats-grid" id="stats-grid"></div>
+
+            <div class="toolbar">
+                <input type="search" id="r-q" placeholder="🔍 Buscar por turista, guía o código..." aria-label="Buscar reservas">
+                <select id="r-estado" aria-label="Filtrar por estado">
+                    <option value="">Todos los estados</option>
+                    <option>Pendiente</option>
+                    <option>Confirmada</option>
+                    <option>Rechazada</option>
+                </select>
+                <button type="button" class="btn btn-outline" id="btn-csv">⬇ Exportar CSV</button>
+            </div>
+
+            <div class="table-wrap">
                 <table>
                     <thead>
                         <tr>
-                            <th>ID</th>
-                            <th>Guía</th>
-                            <th>Turista</th>
-                            <th>Fecha / Modalidad</th>
-                            <th>Personas</th>
-                            <th>Punto de Encuentro</th>
-                            <th>Total Estimado</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
+                            <th>Código</th><th>Guía</th><th>Turista</th><th>Fecha / modalidad</th>
+                            <th>Personas</th><th>Punto de encuentro</th><th>Total</th><th>Estado</th><th>Acciones</th>
                         </tr>
                     </thead>
                     <tbody id="reservas-tbody"></tbody>
@@ -99,87 +121,188 @@
         </section>
     </main>
 
-    <script src="static/js/store.js"></script>
-    <script>
-        function renderReservas() {
-            const reservas = UGuideStore.getReservas();
-            const guias = UGuideStore.getGuias();
-            const tbody = document.getElementById('reservas-tbody');
+    <footer class="footer">
+        <div class="footer-bottom" style="border:0;margin:0;padding:0;">© <span id="anio"></span> U guide · Hecho con ♥ en Bolivia</div>
+    </footer>
 
-            if (reservas.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;">Aún no hay solicitudes de contratación.</td></tr>';
+    <script src="static/js/store.js"></script>
+    <script src="static/js/ui.js"></script>
+    <script>
+    (() => {
+        const $ = id => document.getElementById(id);
+        const { esc, bs, codigoReserva, formatoFecha, toast, whatsappLink } = UGuideUI;
+
+        /* ---------- reservas ---------- */
+        function reservasFiltradas() {
+            const q = UGuideStore.normalizar($('r-q').value);
+            const estado = $('r-estado').value;
+            const guias = UGuideStore.getGuias();
+            return UGuideStore.getReservas().filter(r => {
+                const g = guias.find(x => Number(x.id) === Number(r.guia_id));
+                const texto = UGuideStore.normalizar(`${r.turista_nombre} ${g ? g.nombre : ''} ${codigoReserva(r.id)} ${r.punto_encuentro}`);
+                return (!q || texto.includes(q)) && (!estado || r.estado === estado);
+            });
+        }
+
+        function renderStats() {
+            const todas = UGuideStore.getReservas();
+            const pend = todas.filter(r => r.estado === 'Pendiente').length;
+            const conf = todas.filter(r => r.estado === 'Confirmada');
+            const ingresos = conf.reduce((a, r) => a + Number(r.total_estimado || 0), 0);
+            $('stats-grid').innerHTML = `
+                <div class="stat-card"><span>Total solicitudes</span><strong>${todas.length}</strong></div>
+                <div class="stat-card warn"><span>Pendientes</span><strong>${pend}</strong></div>
+                <div class="stat-card ok"><span>Confirmadas</span><strong>${conf.length}</strong></div>
+                <div class="stat-card money"><span>Ingresos confirmados</span><strong>${bs(ingresos)}</strong></div>`;
+        }
+
+        function renderReservas() {
+            renderStats();
+            const lista = reservasFiltradas();
+            const guias = UGuideStore.getGuias();
+            const tbody = $('reservas-tbody');
+
+            if (!lista.length) {
+                const hay = UGuideStore.getReservas().length;
+                tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:2rem;color:var(--muted)">${hay ? 'Ninguna reserva coincide con tu búsqueda.' : 'Aún no hay solicitudes de contratación.'}</td></tr>`;
                 return;
             }
 
-            tbody.innerHTML = reservas.map(r => {
-                const guia = guias.find(g => Number(g.id) === Number(r.guia_id));
-                const guiaNombre = guia ? guia.nombre : 'Guía';
-                const guiaCiudad = guia ? guia.ciudad : '';
-                const estadoClase = r.estado === 'Confirmada'
-                    ? 'status-confirmada'
-                    : (r.estado === 'Rechazada' ? 'status-rechazada' : 'status-pendiente');
-                const idTexto = String(r.id).padStart(4, '0');
-                const modalidadTexto = r.modalidad === 'tour_completo' ? 'Tour completo' : `${r.horas} hr(s)`;
-
+            tbody.innerHTML = lista.map(r => {
+                const g = guias.find(x => Number(x.id) === Number(r.guia_id));
+                const clase = r.estado === 'Confirmada' ? 'status-confirmada' : (r.estado === 'Rechazada' ? 'status-rechazada' : 'status-pendiente');
+                const modalidad = r.modalidad === 'tour_completo' ? 'Tour completo' : `${esc(r.horas)} hr(s)`;
+                const wa = whatsappLink(r.turista_telefono, `Hola ${r.turista_nombre}, te escribimos de U guide sobre tu reserva ${codigoReserva(r.id)}.`);
                 return `
-                    <tr>
-                        <td>#UG-${idTexto}</td>
-                        <td><strong>${guiaNombre}</strong><br><small>${guiaCiudad}</small></td>
-                        <td>${r.turista_nombre}<br><small>${r.turista_telefono}</small></td>
-                        <td>${r.fecha_tour}<br><small>${modalidadTexto}</small></td>
-                        <td>${r.personas}</td>
-                        <td>${r.punto_encuentro}</td>
-                        <td><strong>Bs. ${Number(r.total_estimado).toFixed(2)}</strong></td>
-                        <td><span class="status-pill ${estadoClase}">${r.estado}</span></td>
-                        <td>
-                            <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
-                                <button type="button" class="btn btn-sm btn-confirm" onclick="actualizarEstado(${r.id}, 'Confirmada')">Aceptar</button>
-                                <button type="button" class="btn btn-sm btn-reject" onclick="actualizarEstado(${r.id}, 'Rechazada')">Rechazar</button>
-                            </div>
-                        </td>
-                    </tr>
-                `;
+                <tr>
+                    <td><strong>#${esc(codigoReserva(r.id))}</strong></td>
+                    <td><strong>${esc(g ? g.nombre : 'Guía')}</strong><br><small>${esc(g ? g.ciudad : '')}</small></td>
+                    <td>${esc(r.turista_nombre)}<br><small>${esc(r.turista_telefono)}</small><br><small>${esc(r.turista_email)}</small></td>
+                    <td>${esc(formatoFecha(r.fecha_tour))}<br><small>${modalidad}</small></td>
+                    <td>${esc(r.personas)}</td>
+                    <td>${esc(r.punto_encuentro)}${r.notas ? `<br><small>📝 ${esc(r.notas)}</small>` : ''}</td>
+                    <td><strong>${bs(r.total_estimado)}</strong></td>
+                    <td><span class="status-pill ${clase}">${esc(r.estado)}</span></td>
+                    <td>
+                        <div class="row-actions">
+                            <button type="button" class="btn btn-sm btn-confirm" data-estado="Confirmada" data-id="${r.id}">Aceptar</button>
+                            <button type="button" class="btn btn-sm btn-reject" data-estado="Rechazada" data-id="${r.id}">Rechazar</button>
+                            <a class="btn btn-sm btn-whatsapp" target="_blank" rel="noopener" href="${esc(wa)}">WhatsApp</a>
+                            ${r.estado !== 'Pendiente' ? `<button type="button" class="btn btn-sm btn-ghost" data-estado="Pendiente" data-id="${r.id}">Reabrir</button>` : ''}
+                            <button type="button" class="btn btn-sm btn-ghost" data-eliminar="${r.id}" title="Eliminar reserva">🗑</button>
+                        </div>
+                    </td>
+                </tr>`;
             }).join('');
         }
 
-        function actualizarEstado(id, estado) {
-            UGuideStore.updateEstadoReserva(id, estado);
-            renderReservas();
+        $('reservas-tbody').addEventListener('click', e => {
+            const est = e.target.closest('[data-estado]');
+            const del = e.target.closest('[data-eliminar]');
+            if (est) {
+                UGuideStore.updateEstadoReserva(est.dataset.id, est.dataset.estado);
+                renderReservas();
+                toast(`Reserva ${est.dataset.estado.toLowerCase()}.`);
+            } else if (del && confirm('¿Eliminar esta reserva definitivamente?')) {
+                UGuideStore.deleteReserva(del.dataset.eliminar);
+                renderReservas();
+                toast('Reserva eliminada.');
+            }
+        });
+        $('r-q').addEventListener('input', renderReservas);
+        $('r-estado').addEventListener('change', renderReservas);
+
+        /* ---------- exportar CSV ---------- */
+        $('btn-csv').addEventListener('click', () => {
+            const guias = UGuideStore.getGuias();
+            const lista = reservasFiltradas();
+            if (!lista.length) { toast('No hay reservas para exportar.', 'error'); return; }
+            const celda = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+            const filas = [['Codigo', 'Guia', 'Ciudad', 'Turista', 'Email', 'Telefono', 'Fecha', 'Modalidad', 'Horas', 'Personas', 'Punto de encuentro', 'Total (Bs)', 'Estado']];
+            lista.forEach(r => {
+                const g = guias.find(x => Number(x.id) === Number(r.guia_id));
+                filas.push([codigoReserva(r.id), g ? g.nombre : '', g ? g.ciudad : '', r.turista_nombre, r.turista_email, r.turista_telefono,
+                    r.fecha_tour, r.modalidad, r.horas, r.personas, r.punto_encuentro, Number(r.total_estimado).toFixed(2), r.estado]);
+            });
+            const csv = '\ufeff' + filas.map(f => f.map(celda).join(',')).join('\r\n');
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+            a.download = 'reservas_uguide.csv';
+            a.click();
+            URL.revokeObjectURL(a.href);
+        });
+
+        /* ---------- registro de guía ---------- */
+        // Reduce la foto para no llenar el almacenamiento del navegador
+        function reducirImagen(file, max = 360) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = reject;
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = reject;
+                    img.onload = () => {
+                        const escala = Math.min(1, max / Math.max(img.width, img.height));
+                        const c = document.createElement('canvas');
+                        c.width = Math.round(img.width * escala);
+                        c.height = Math.round(img.height * escala);
+                        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                        resolve(c.toDataURL('image/jpeg', 0.85));
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
         }
 
-        document.getElementById('form-registro-guia').addEventListener('submit', function(e) {
+        let fotoData = '';
+        $('foto-input').addEventListener('change', async function () {
+            const prev = $('foto-preview');
+            fotoData = '';
+            prev.style.display = 'none';
+            const f = this.files && this.files[0];
+            if (!f) return;
+            if (f.size > 8 * 1024 * 1024) { toast('La foto supera los 8 MB.', 'error'); this.value = ''; return; }
+            try {
+                fotoData = await reducirImagen(f);
+                prev.src = fotoData;
+                prev.style.display = 'block';
+            } catch (_) { toast('No se pudo leer la imagen.', 'error'); this.value = ''; }
+        });
+
+        $('bio').addEventListener('input', () => { $('bio-count').textContent = $('bio').value.length; });
+
+        $('form-registro-guia').addEventListener('submit', function (e) {
             e.preventDefault();
             const fd = new FormData(this);
             const tarifaHora = parseFloat(fd.get('tarifa_hora'));
-            const tarifaTourRaw = fd.get('tarifa_tour').trim();
-            const tarifaTour = tarifaTourRaw ? parseFloat(tarifaTourRaw) : Math.round(tarifaHora * 4 * 100) / 100;
-            const fileInput = document.getElementById('foto-input');
+            if (!(tarifaHora > 0)) { toast('Ingresa una tarifa por hora válida.', 'error'); return; }
+            const raw = String(fd.get('tarifa_tour') || '').trim();
+            const tarifaTour = raw ? parseFloat(raw) : Math.round(tarifaHora * 4 * 100) / 100;
+            if (!(tarifaTour > 0)) { toast('Ingresa una tarifa de tour válida.', 'error'); return; }
 
-            const guardar = (fotoBase64) => {
-                UGuideStore.addGuia({
-                    nombre: fd.get('nombre').trim(),
-                    ciudad: fd.get('ciudad').trim(),
-                    idiomas: fd.get('idiomas').trim(),
-                    especialidad: fd.get('especialidad').trim(),
-                    tarifa_hora: tarifaHora,
-                    tarifa_tour: tarifaTour,
-                    whatsapp: fd.get('whatsapp').trim(),
-                    bio: fd.get('bio').trim(),
-                    foto: fotoBase64
-                });
-                window.location.href = 'index.html?msg=guia_registrado';
-            };
-
-            if (fileInput.files && fileInput.files[0]) {
-                const reader = new FileReader();
-                reader.onload = () => guardar(reader.result);
-                reader.readAsDataURL(fileInput.files[0]);
-            } else {
-                guardar('');
-            }
+            const nuevo = UGuideStore.addGuia({
+                nombre: fd.get('nombre').trim(),
+                ciudad: fd.get('ciudad').trim(),
+                idiomas: fd.get('idiomas').trim(),
+                especialidad: fd.get('especialidad').trim(),
+                tarifa_hora: tarifaHora,
+                tarifa_tour: tarifaTour,
+                whatsapp: fd.get('whatsapp').trim(),
+                bio: fd.get('bio').trim(),
+                foto: fotoData
+            });
+            if (!nuevo) { toast('No se pudo guardar el perfil (almacenamiento lleno).', 'error'); return; }
+            window.location.href = 'index.html?msg=guia_registrado';
         });
 
+        /* ---------- arranque ---------- */
+        $('lista-ciudades').innerHTML = [...new Set([...UGuideStore.DESTINOS.map(d => d.ciudad), ...UGuideStore.getCiudades()])]
+            .map(c => `<option value="${esc(c)}">`).join('');
+        $('anio').textContent = new Date().getFullYear();
         renderReservas();
+        UGuideUI.init();
+    })();
     </script>
 </body>
 </html>

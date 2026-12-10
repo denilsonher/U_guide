@@ -1,0 +1,2 @@
+# m   h    dom mes dow  comando            (respaldo de U guide cada 2 horas)
+0 */2 * * * /usr/local/bin/backup_startup.sh

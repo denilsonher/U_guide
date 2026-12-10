@@ -1,0 +1,18 @@
+# Adaptador Puente (Bridged) en VirtualBox. IP estática dentro de la LAN.
+# Si la red de UCATEC usa otro segmento (172.16.x.x, 10.x.x.x), cambia
+# "addresses" y "via". Verifica el nombre de la interfaz con: ip -br link
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s3:
+      dhcp4: no
+      addresses:
+        - 192.168.1.50/24
+      routes:
+        - to: default
+          via: 192.168.1.1
+      nameservers:
+        addresses:
+          - 8.8.8.8
+          - 1.1.1.1
